@@ -1,0 +1,6 @@
+name: payment_instructions
+variables:
+  - order_number
+  - reference_code
+  - amount
+body: "Please pay ₦{{amount}} using reference code {{reference_code}} for order {{order_number}}. Bank details: [BANK DETAILS]. Reply 'PAID {{reference_code}}' after you complete the transfer."

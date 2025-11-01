@@ -1,0 +1,7 @@
+name: order_confirmation
+variables:
+  - customer_name
+  - order_number
+  - total
+  - eta
+body: "Thanks {{customer_name}} — your order {{order_number}} for ₦{{total}} is confirmed. ETA: {{eta}}."

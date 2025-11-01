@@ -1,0 +1,6 @@
+name: delivery_update
+variables:
+  - order_number
+  - status
+  - eta
+body: "Update for order {{order_number}}: status {{status}}. New ETA: {{eta}}. Reply HELP for support."

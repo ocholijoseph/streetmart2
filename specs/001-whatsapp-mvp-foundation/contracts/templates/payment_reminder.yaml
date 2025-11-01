@@ -1,0 +1,6 @@
+name: payment_reminder
+variables:
+  - order_number
+  - reference_code
+  - amount
+body: "Reminder: Please pay ₦{{amount}} using reference code {{reference_code}} for order {{order_number}}. Payment expires in 5 minutes. Bank details: [BANK DETAILS]. Reply 'PAID {{reference_code}}' after you complete the transfer."

@@ -1,0 +1,718 @@
+openapi: 3.0.3
+info:
+  title: Street Mart WhatsApp MVP API
+  version: 0.1.0
+  description: API for WhatsApp-based grocery ordering and delivery system
+servers:
+  - url: https://api.streetmart.local
+    description: Production server
+  - url: https://api-staging.streetmart.local
+    description: Staging server
+paths:
+  /whatsapp/webhook:
+    post:
+      summary: Receive messages from WhatsApp (webhook)
+      description: Endpoint for receiving incoming WhatsApp messages and status updates
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WhatsAppWebhookPayload'
+      responses:
+        '200':
+          description: Webhook received and processed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: received
+        '400':
+          description: Invalid webhook payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /whatsapp/send-template:
+    post:
+      summary: Send a template message (admin/test)
+      description: Send a pre-approved WhatsApp template message to a customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendTemplateRequest'
+      responses:
+        '202':
+          description: Template message queued for delivery
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendTemplateResponse'
+        '400':
+          description: Invalid request or template not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /products:
+    get:
+      summary: List catalog products
+      description: Retrieve list of available products with optional search filtering
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+          description: Optional search query to filter products
+        - in: query
+          name: category
+          schema:
+            type: string
+          description: Filter by product category
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 50
+          description: Maximum number of products to return
+        - in: query
+          name: offset
+          schema:
+            type: integer
+            default: 0
+          description: Number of products to skip for pagination
+      responses:
+        '200':
+          description: Product list retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  products:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Product'
+                  total:
+                    type: integer
+                    description: Total number of products matching criteria
+                  has_more:
+                    type: boolean
+                    description: Whether more products are available
+  /products/{product_id}:
+    get:
+      summary: Get product details
+      description: Retrieve detailed information for a specific product
+      parameters:
+        - in: path
+          name: product_id
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Unique product identifier
+      responses:
+        '200':
+          description: Product details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /orders:
+    post:
+      summary: Create an order
+      description: Create a new order with selected products
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+      responses:
+        '201':
+          description: Order created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          description: Invalid order data or insufficient stock
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    get:
+      summary: List orders for a customer
+      description: Retrieve order history for a specific customer
+      parameters:
+        - in: query
+          name: whatsapp_number
+          required: true
+          schema:
+            type: string
+            description: Customer's WhatsApp phone number in E.164 format
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [draft, pending_payment, paid, preparing, out_for_delivery, delivered, cancelled, failed]
+          description: Filter by order status
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 20
+          description: Maximum number of orders to return
+      responses:
+        '200':
+          description: Orders retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  orders:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Order'
+                  total:
+                    type: integer
+                    description: Total number of orders
+  /orders/{order_id}:
+    get:
+      summary: Get order details
+      description: Retrieve detailed information for a specific order
+      parameters:
+        - in: path
+          name: order_id
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Unique order identifier
+      responses:
+        '200':
+          description: Order details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '404':
+          description: Order not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /orders/{order_id}/cancel:
+    post:
+      summary: Cancel an order
+      description: Cancel an order (only allowed before payment verification)
+      parameters:
+        - in: path
+          name: order_id
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Unique order identifier
+      responses:
+        '200':
+          description: Order cancelled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          description: Order cannot be cancelled (already paid or delivered)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Order not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /payments/verify:
+    post:
+      summary: Verify a bank transfer (admin/reconciler)
+      description: Verify and confirm a bank transfer payment for an order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyPaymentRequest'
+      responses:
+        '200':
+          description: Payment verified successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '400':
+          description: Invalid payment verification data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Payment or order not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /deliveries/{delivery_id}/status:
+    get:
+      summary: Get delivery status
+      description: Retrieve current status and ETA for a delivery
+      parameters:
+        - in: path
+          name: delivery_id
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Unique delivery identifier
+      responses:
+        '200':
+          description: Delivery status retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Delivery'
+        '404':
+          description: Delivery not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /deliveries/{delivery_id}/status:
+    put:
+      summary: Update delivery status (admin/delivery staff)
+      description: Update the status of a delivery
+      parameters:
+        - in: path
+          name: delivery_id
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Unique delivery identifier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateDeliveryStatusRequest'
+      responses:
+        '200':
+          description: Delivery status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Delivery'
+        '400':
+          description: Invalid status transition
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Delivery not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /health:
+    get:
+      summary: Health check endpoint
+      description: Check system health and status
+      responses:
+        '200':
+          description: System is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: healthy
+                  timestamp:
+                    type: string
+                    format: date-time
+                  version:
+                    type: string
+                    example: 0.1.0
+components:
+  schemas:
+    WhatsAppWebhookPayload:
+      type: object
+      required:
+        - message_id
+        - from
+        - to
+        - timestamp
+        - message_type
+      properties:
+        message_id:
+          type: string
+          description: Unique message identifier from WhatsApp
+        from:
+          type: string
+          description: E.164 phone number of sender
+          example: "+2348012345678"
+        to:
+          type: string
+          description: E.164 recipient (our number)
+          example: "+2348000000000"
+        timestamp:
+          type: string
+          format: date-time
+          description: Message timestamp in ISO8601 format
+        message_type:
+          type: string
+          enum: [text, template, image, document]
+          description: Type of message received
+        body:
+          type: object
+          nullable: true
+          description: Message body for text messages
+          properties:
+            text:
+              type: string
+              description: Text content of the message
+        template:
+          type: object
+          nullable: true
+          description: Template message details
+          properties:
+            name:
+              type: string
+              description: Template name
+            variables:
+              type: object
+              description: Template variables
+    SendTemplateRequest:
+      type: object
+      required:
+        - to
+        - template_name
+      properties:
+        to:
+          type: string
+          description: Recipient phone number in E.164 format
+          example: "+2348012345678"
+        template_name:
+          type: string
+          description: Name of the template to send
+          enum: [order_confirmation, payment_instructions, payment_reminder, delivery_update, support_response]
+        variables:
+          type: object
+          description: Template variables
+          example:
+            order_number: "ORD-123456"
+            total: "₦2,500"
+            eta: "25 minutes"
+    SendTemplateResponse:
+      type: object
+      properties:
+        message_id:
+          type: string
+          description: Unique message identifier
+        status:
+          type: string
+          enum: [queued, sent, delivered, failed]
+          description: Message status
+        estimated_delivery:
+          type: string
+          format: date-time
+          description: Estimated delivery time
+    Product:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique product identifier
+        name:
+          type: string
+          description: Product name
+        description:
+          type: string
+          description: Product description
+        category:
+          type: string
+          description: Product category
+        price_cents:
+          type: integer
+          description: Price in cents (₦)
+        stock_level:
+          type: integer
+          description: Current inventory count
+        is_active:
+          type: boolean
+          description: Product availability status
+        image_url:
+          type: string
+          format: uri
+          description: Product image URL
+    CreateOrderRequest:
+      type: object
+      required:
+        - customer_phone
+        - items
+        - delivery_address
+      properties:
+        customer_phone:
+          type: string
+          description: Customer's WhatsApp phone number in E.164 format
+        items:
+          type: array
+          items:
+            type: object
+            required:
+              - product_id
+              - quantity
+            properties:
+              product_id:
+                type: string
+                format: uuid
+                description: Product identifier
+              quantity:
+                type: integer
+                minimum: 1
+                description: Quantity of product
+        delivery_address:
+          type: object
+          required:
+            - street_address
+            - zone_id
+          properties:
+            street_address:
+              type: string
+              description: Street address for delivery
+            landmark:
+              type: string
+              description: Nearby landmark for easier location
+            zone_id:
+              type: string
+              enum: [Z1, Z2, Z3, Z4, Z5, Z6]
+              description: Delivery zone identifier
+        order_notes:
+          type: string
+          description: Customer order notes
+    Order:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique order identifier
+        customer_id:
+          type: string
+          format: uuid
+          description: Customer identifier
+        status:
+          type: string
+          enum: [draft, pending_payment, paid, preparing, out_for_delivery, delivered, cancelled, failed]
+          description: Order status
+        subtotal_cents:
+          type: integer
+          description: Subtotal before fees in cents
+        transport_fee_cents:
+          type: integer
+          description: Delivery fee in cents
+        total_cents:
+          type: integer
+          description: Total amount including fees in cents
+        order_notes:
+          type: string
+          description: Customer order notes
+        created_at:
+          type: string
+          format: date-time
+          description: Order creation timestamp
+        updated_at:
+          type: string
+          format: date-time
+          description: Last status update timestamp
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItem'
+        payment:
+          $ref: '#/components/schemas/Payment'
+        delivery:
+          $ref: '#/components/schemas/Delivery'
+    OrderItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique order item identifier
+        product_id:
+          type: string
+          format: uuid
+          description: Product identifier
+        quantity:
+          type: integer
+          description: Number of units ordered
+        unit_price_cents:
+          type: integer
+          description: Price per unit at time of order
+        total_price_cents:
+          type: integer
+          description: Total price (quantity × unit_price)
+        product:
+          $ref: '#/components/schemas/Product'
+    Payment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique payment identifier
+        order_id:
+          type: string
+          format: uuid
+          description: Associated order identifier
+        reference_code:
+          type: string
+          description: Bank transfer reference code
+        amount_cents:
+          type: integer
+          description: Payment amount in cents
+        status:
+          type: string
+          enum: [pending, verified, rejected, expired]
+          description: Payment status
+        verified_at:
+          type: string
+          format: date-time
+          description: Payment verification timestamp
+        verified_by:
+          type: string
+          description: Staff member who verified payment
+        verification_notes:
+          type: string
+          description: Verification notes
+        created_at:
+          type: string
+          format: date-time
+          description: Payment creation timestamp
+        updated_at:
+          type: string
+          format: date-time
+          description: Last status update timestamp
+    VerifyPaymentRequest:
+      type: object
+      required:
+        - order_id
+        - reference_code
+        - amount_cents
+        - status
+      properties:
+        order_id:
+          type: string
+          format: uuid
+          description: Order identifier
+        reference_code:
+          type: string
+          description: Bank transfer reference code
+        amount_cents:
+          type: integer
+          description: Payment amount in cents
+        status:
+          type: string
+          enum: [verified, rejected]
+          description: Payment verification status
+        verification_notes:
+          type: string
+          description: Verification notes
+    Delivery:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique delivery identifier
+        order_id:
+          type: string
+          format: uuid
+          description: Associated order identifier
+        status:
+          type: string
+          enum: [pending, assigned, picked_up, in_transit, delivered, failed]
+          description: Delivery status
+        staff_id:
+          type: string
+          description: Assigned delivery staff identifier
+        eta_minutes:
+          type: integer
+          description: Estimated delivery time in minutes
+        actual_delivery_time:
+          type: string
+          format: date-time
+          description: Actual delivery completion time
+        delivery_notes:
+          type: string
+          description: Delivery notes for customer
+        created_at:
+          type: string
+          format: date-time
+          description: Delivery creation timestamp
+        updated_at:
+          type: string
+          format: date-time
+          description: Last status update timestamp
+    UpdateDeliveryStatusRequest:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum: [pending, assigned, picked_up, in_transit, delivered, failed]
+          description: New delivery status
+        staff_id:
+          type: string
+          description: Assigned delivery staff identifier
+        eta_minutes:
+          type: integer
+          description: Estimated delivery time in minutes
+        delivery_notes:
+          type: string
+          description: Delivery notes for customer
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Error code
+        message:
+          type: string
+          description: Human-readable error message
+        details:
+          type: object
+          description: Additional error details

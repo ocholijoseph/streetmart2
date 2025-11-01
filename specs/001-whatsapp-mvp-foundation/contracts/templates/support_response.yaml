@@ -1,0 +1,5 @@
+name: support_response
+variables:
+  - ticket_id
+  - message
+body: "Support Ticket {{ticket_id}}: {{message}}. Reply HELP for more assistance or call our support line."

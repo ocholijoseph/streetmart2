@@ -1,0 +1,265 @@
+2025-10-31 06:11:10 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 06:11:14 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 06:11:22 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 06:11:22 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 06:11:32 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 06:13:48 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"streetmart","host":"localhost"}
+2025-10-31 06:13:48 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 06:13:57 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"streetmart","host":"localhost"}
+2025-10-31 06:15:22 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"streetmart","host":"localhost"}
+2025-10-31 06:15:22 [http]: GET / | {"method":"GET","url":"/","status":404,"duration":"6ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::ffff:172.24.116.5"}
+2025-10-31 06:15:23 [http]: GET /favicon.ico | {"method":"GET","url":"/favicon.ico","status":404,"duration":"1ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::ffff:172.24.116.5"}
+2025-10-31 06:15:32 [error]: Health check failed: password authentication failed for user "postgres" | {"length":104,"name":"error","severity":"FATAL","code":"28P01","file":"auth.c","line":"334","routine":"auth_failed","stack":"error: password authentication failed for user \"postgres\"\n    at /mydock/streetmart2/node_modules/pg-pool/index.js:45:11\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at /mydock/streetmart2/src/index.ts:17:20"}
+2025-10-31 06:15:32 [http]: GET /health | {"method":"GET","url":"/health","status":503,"duration":"41ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:28:58 [info]: WhatsApp webhook received | {"messageId":"test-123","from":"+2348012345678","to":"+2348012345679","type":"text"}
+2025-10-31 06:28:58 [info]: Message enqueued for processing | {"messageId":"test-123"}
+2025-10-31 06:28:58 [http]: POST /whatsapp/webhook | {"method":"POST","url":"/whatsapp/webhook","status":200,"duration":"2ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:29:19 [info]: WhatsApp webhook received | {"messageId":"test-123","from":"+2348012345678"}
+2025-10-31 06:29:19 [warn]: Missing required field: to
+2025-10-31 06:29:19 [http]: POST /whatsapp/webhook | {"method":"POST","url":"/whatsapp/webhook","status":400,"duration":"3ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:29:58 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 06:29:58 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"streetmart","host":"localhost"}
+2025-10-31 06:30:02 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 06:32:41 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"streetmart","host":"localhost"}
+2025-10-31 06:32:47 [info]: Products listing request | {"page":1,"limit":10,"totalProducts":5,"returnedProducts":5}
+2025-10-31 06:32:47 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"7ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:33:01 [info]: Product detail request | {"productId":"1","found":true}
+2025-10-31 06:33:01 [http]: GET /products/1 | {"method":"GET","url":"/products/1","status":200,"duration":"3ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:33:09 [http]: GET /products/search?q=tomato | {"method":"GET","url":"/products/search?q=tomato","status":404,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:33:15 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 06:33:15 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"streetmart","host":"localhost"}
+2025-10-31 06:33:35 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 06:33:36 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"streetmart","host":"localhost"}
+2025-10-31 06:33:44 [info]: Product search request | {"query":"tomato","totalResults":1}
+2025-10-31 06:33:44 [http]: GET /products/search?q=tomato | {"method":"GET","url":"/products/search?q=tomato","status":200,"duration":"6ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:33:49 [info]: Product categories request | {"totalCategories":5}
+2025-10-31 06:33:49 [http]: GET /products/categories | {"method":"GET","url":"/products/categories","status":200,"duration":"2ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:43:31 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 06:43:31 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"streetmart","host":"localhost"}
+2025-10-31 06:43:38 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 06:43:38 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"streetmart","host":"localhost"}
+2025-10-31 06:43:51 [info]: Order created | {"orderId":"1","customerPhone":"+2348012345678","totalAmount":52200,"itemCount":2}
+2025-10-31 06:43:51 [http]: POST /orders | {"method":"POST","url":"/orders","status":201,"duration":"6ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:43:58 [info]: Payment created | {"paymentId":"1","orderId":"1","referenceCode":"STMHEHMHIEUFP326","amount":52200}
+2025-10-31 06:43:58 [http]: POST /payments | {"method":"POST","url":"/payments","status":201,"duration":"2ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:44:25 [info]: Payment verified | {"paymentId":"1","referenceCode":"STMHEHMHIEUFP326"}
+2025-10-31 06:44:25 [http]: POST /payments/verify | {"method":"POST","url":"/payments/verify","status":200,"duration":"2ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:44:39 [info]: Order status updated | {"orderId":"1","newStatus":"payment_verified"}
+2025-10-31 06:44:39 [http]: PATCH /orders/1/status | {"method":"PATCH","url":"/orders/1/status","status":200,"duration":"2ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:46:06 [http]: POST /whatsapp/simulate | {"method":"POST","url":"/whatsapp/simulate","status":404,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:46:43 [http]: GET /whatsapp/messages | {"method":"GET","url":"/whatsapp/messages","status":404,"duration":"2ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:47:21 [http]: POST /whatsapp/simulate | {"method":"POST","url":"/whatsapp/simulate","status":404,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:47:47 [info]: Customer orders request | {"customerPhone":"+2348012345678","orderCount":1}
+2025-10-31 06:47:47 [http]: GET /orders/customer/%2B2348012345678 | {"method":"GET","url":"/orders/customer/%2B2348012345678","status":200,"duration":"3ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:47:54 [http]: GET /payments/order/1 | {"method":"GET","url":"/payments/order/1","status":200,"duration":"3ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 06:48:16 [info]: Order created | {"orderId":"2","customerPhone":"+2348012345679","totalAmount":8500,"itemCount":2}
+2025-10-31 06:48:16 [http]: POST /orders | {"method":"POST","url":"/orders","status":201,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 07:44:21 [http]: GET / | {"method":"GET","url":"/","status":404,"duration":"1ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::ffff:172.24.116.5"}
+2025-10-31 07:44:36 [info]: Products listing request | {"page":1,"limit":10,"totalProducts":5,"returnedProducts":5}
+2025-10-31 07:44:36 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"2ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::ffff:172.24.116.5"}
+2025-10-31 07:55:53 [error]: Health check failed: password authentication failed for user "postgres" | {"length":104,"name":"error","severity":"FATAL","code":"28P01","file":"auth.c","line":"334","routine":"auth_failed","stack":"error: password authentication failed for user \"postgres\"\n    at /mydock/streetmart2/node_modules/pg-pool/index.js:45:11\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at /mydock/streetmart2/src/index.ts:25:20"}
+2025-10-31 07:55:53 [http]: GET /health | {"method":"GET","url":"/health","status":503,"duration":"45ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 07:56:04 [info]: Products listing request | {"page":1,"limit":10,"totalProducts":5,"returnedProducts":5}
+2025-10-31 07:56:04 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"2ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 07:56:10 [http]: GET /deliveries/staff | {"method":"GET","url":"/deliveries/staff","status":404,"duration":"0ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 07:56:19 [http]: GET /deliveries/staff | {"method":"GET","url":"/deliveries/staff","status":404,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 07:56:24 [http]: GET /deliveries/staff | {"method":"GET","url":"/deliveries/staff","status":404,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 07:57:02 [http]: GET /deliveries/zones | {"method":"GET","url":"/deliveries/zones","status":404,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 07:57:27 [http]: GET /admin/dashboard | {"method":"GET","url":"/admin/dashboard","status":404,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:24:22 [http]: POST /whatsapp/simulate | {"method":"POST","url":"/whatsapp/simulate","status":404,"duration":"0ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:24:28 [http]: POST /whatsapp/simulate | {"method":"POST","url":"/whatsapp/simulate","status":404,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:33:55 [http]: GET / | {"method":"GET","url":"/","status":404,"duration":"1ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::ffff:172.24.116.5"}
+2025-10-31 08:35:34 [info]: Products listing request | {"page":1,"limit":10,"totalProducts":5,"returnedProducts":5}
+2025-10-31 08:35:34 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:35:54 [info]: Products listing request | {"page":1,"limit":10,"totalProducts":5,"returnedProducts":5}
+2025-10-31 08:35:54 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:36:08 [info]: Product search request | {"query":"tomato","totalResults":1}
+2025-10-31 08:36:08 [http]: GET /products/search?q=tomato | {"method":"GET","url":"/products/search?q=tomato","status":200,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:36:14 [info]: Product categories request | {"totalCategories":5}
+2025-10-31 08:36:14 [http]: GET /products/categories | {"method":"GET","url":"/products/categories","status":200,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:36:26 [info]: Order created | {"orderId":"3","customerPhone":"+2348012345678","totalAmount":52200,"itemCount":2}
+2025-10-31 08:36:26 [http]: POST /orders | {"method":"POST","url":"/orders","status":201,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:36:35 [info]: Customer orders request | {"customerPhone":"+2348012345678","orderCount":2}
+2025-10-31 08:36:35 [http]: GET /orders/customer/%2B2348012345678 | {"method":"GET","url":"/orders/customer/%2B2348012345678","status":200,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:37:19 [info]: Payment created | {"paymentId":"2","orderId":"4","referenceCode":"STMHELO8OA27JRBF","amount":51200}
+2025-10-31 08:37:19 [http]: POST /payments | {"method":"POST","url":"/payments","status":201,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:37:25 [info]: Payment verified | {"paymentId":"2","referenceCode":"STMHELO8OA27JRBF"}
+2025-10-31 08:37:25 [http]: POST /payments/verify | {"method":"POST","url":"/payments/verify","status":200,"duration":"2ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:37:48 [http]: POST /whatsapp/simulate | {"method":"POST","url":"/whatsapp/simulate","status":404,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:38:13 [info]: Order created | {"orderId":"4","customerPhone":"+2348098765432","totalAmount":5500,"itemCount":1}
+2025-10-31 08:38:13 [http]: POST /orders | {"method":"POST","url":"/orders","status":201,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:38:21 [info]: Payment created | {"paymentId":"3","orderId":"5","referenceCode":"STMHELPKLI1559XT","amount":5500}
+2025-10-31 08:38:21 [http]: POST /payments | {"method":"POST","url":"/payments","status":201,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:38:33 [info]: Payment verified | {"paymentId":"3","referenceCode":"STMHELPKLI1559XT"}
+2025-10-31 08:38:33 [http]: POST /payments/verify | {"method":"POST","url":"/payments/verify","status":200,"duration":"0ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:38:51 [http]: PATCH /orders/5/status | {"method":"PATCH","url":"/orders/5/status","status":404,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:39:13 [http]: GET /orders/5 | {"method":"GET","url":"/orders/5","status":404,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:39:42 [http]: GET /orders/5 | {"method":"GET","url":"/orders/5","status":404,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:43:20 [info]: Customer orders request | {"customerPhone":"+2348098765432","orderCount":1}
+2025-10-31 08:43:20 [http]: GET /orders/customer/%2B2348098765432 | {"method":"GET","url":"/orders/customer/%2B2348098765432","status":200,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:43:33 [http]: PATCH /orders/5/status | {"method":"PATCH","url":"/orders/5/status","status":404,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:43:39 [info]: Order status updated | {"orderId":"2","newStatus":"preparing"}
+2025-10-31 08:43:39 [http]: PATCH /orders/2/status | {"method":"PATCH","url":"/orders/2/status","status":200,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:44:03 [info]: Products listing request | {"page":1,"limit":10,"totalProducts":5,"returnedProducts":5}
+2025-10-31 08:44:03 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:44:03 [info]: Products listing request | {"page":1,"limit":10,"totalProducts":5,"returnedProducts":5}
+2025-10-31 08:44:03 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:44:03 [info]: Products listing request | {"page":1,"limit":10,"totalProducts":5,"returnedProducts":5}
+2025-10-31 08:44:03 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:44:03 [info]: Products listing request | {"page":1,"limit":10,"totalProducts":5,"returnedProducts":5}
+2025-10-31 08:44:03 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:44:03 [info]: Products listing request | {"page":1,"limit":10,"totalProducts":5,"returnedProducts":5}
+2025-10-31 08:44:03 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"2ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 08:44:33 [http]: POST /orders | {"method":"POST","url":"/orders","status":400,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 09:09:25 [http]: GET / | {"method":"GET","url":"/","status":404,"duration":"1ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::ffff:172.24.116.5"}
+2025-10-31 09:09:27 [http]: GET / | {"method":"GET","url":"/","status":404,"duration":"1ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::ffff:172.24.116.5"}
+2025-10-31 09:55:41 [http]: GET / | {"method":"GET","url":"/","status":404,"duration":"0ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::ffff:172.24.116.5"}
+2025-10-31 09:55:45 [http]: GET / | {"method":"GET","url":"/","status":404,"duration":"1ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::ffff:172.24.116.5"}
+2025-10-31 09:56:48 [http]: GET / | {"method":"GET","url":"/","status":404,"duration":"1ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::ffff:127.0.0.1"}
+2025-10-31 09:56:49 [http]: GET /favicon.ico | {"method":"GET","url":"/favicon.ico","status":404,"duration":"1ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::ffff:127.0.0.1"}
+2025-10-31 09:58:00 [http]: GET / | {"method":"GET","url":"/","status":404,"duration":"1ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::ffff:127.0.0.1"}
+2025-10-31 09:58:24 [http]: GET / | {"method":"GET","url":"/","status":404,"duration":"1ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::ffff:172.24.116.5"}
+2025-10-31 10:00:05 [http]: GET / | {"method":"GET","url":"/","status":404,"duration":"0ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:01:24 [http]: HEAD / | {"method":"HEAD","url":"/","status":404,"duration":"1ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:03:41 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"streetmart","host":"localhost"}
+2025-10-31 10:03:46 [http]: HEAD / | {"method":"HEAD","url":"/","status":200,"duration":"6ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:17:54 [http]: GET / | {"method":"GET","url":"/","status":200,"duration":"4ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::ffff:172.24.176.47"}
+2025-10-31 10:17:54 [http]: GET /favicon.ico | {"method":"GET","url":"/favicon.ico","status":404,"duration":"3ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::ffff:172.24.176.47"}
+2025-10-31 10:23:14 [http]: GET /dashboard | {"method":"GET","url":"/dashboard","status":404,"duration":"2ms","userAgent":"Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36","ip":"::ffff:172.24.176.47"}
+2025-10-31 10:23:24 [http]: GET / | {"method":"GET","url":"/","status":304,"duration":"1ms","userAgent":"Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36","ip":"::ffff:172.24.176.47"}
+2025-10-31 10:23:46 [http]: GET /admin | {"method":"GET","url":"/admin","status":404,"duration":"3ms","userAgent":"Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36","ip":"::ffff:172.24.176.47"}
+2025-10-31 10:23:57 [http]: GET /admin/dashboard | {"method":"GET","url":"/admin/dashboard","status":200,"duration":"2ms","userAgent":"Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36","ip":"::ffff:172.24.176.47"}
+2025-10-31 10:30:18 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 10:30:18 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"streetmart","host":"localhost"}
+2025-10-31 10:30:27 [error]: Health check failed: password authentication failed for user "postgres" | {"length":104,"name":"error","severity":"FATAL","code":"28P01","file":"auth.c","line":"334","routine":"auth_failed","stack":"error: password authentication failed for user \"postgres\"\n    at /mydock/streetmart2/node_modules/pg-pool/index.js:45:11\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at /mydock/streetmart2/src/index.ts:372:20"}
+2025-10-31 10:30:27 [http]: GET /health | {"method":"GET","url":"/health","status":503,"duration":"47ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:33:28 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 10:33:29 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"streetmart","host":"localhost"}
+2025-10-31 10:33:33 [error]: Health check failed: password authentication failed for user "postgres" | {"length":104,"name":"error","severity":"FATAL","code":"28P01","file":"auth.c","line":"334","routine":"auth_failed","stack":"error: password authentication failed for user \"postgres\"\n    at /mydock/streetmart2/node_modules/pg-pool/index.js:45:11\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at /mydock/streetmart2/src/index.ts:372:20"}
+2025-10-31 10:33:33 [http]: GET /health | {"method":"GET","url":"/health","status":503,"duration":"47ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:33:46 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"streetmart","host":"localhost"}
+2025-10-31 10:34:05 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 10:34:05 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"postgres","host":"localhost"}
+2025-10-31 10:34:15 [http]: GET /health | {"method":"GET","url":"/health","status":200,"duration":"33ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:35:43 [http]: GET /health | {"method":"GET","url":"/health","status":200,"duration":"21ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:35:49 [info]: Products listing request | {"page":1,"limit":10,"totalProducts":5,"returnedProducts":5}
+2025-10-31 10:35:49 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"3ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:36:27 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 10:44:04 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"postgres","host":"localhost"}
+2025-10-31 10:44:27 [info]: Products listing request | {"page":1,"limit":10,"totalProducts":10,"returnedProducts":10}
+2025-10-31 10:44:27 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"43ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:44:33 [http]: GET /products/categories | {"method":"GET","url":"/products/categories","status":200,"duration":"4ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:44:41 [info]: Product search | {"query":"tomato","results":1}
+2025-10-31 10:44:41 [http]: GET /products/search?q=tomato | {"method":"GET","url":"/products/search?q=tomato","status":200,"duration":"5ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:44:45 [http]: GET /health | {"method":"GET","url":"/health","status":200,"duration":"3ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:48:19 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 10:48:20 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"postgres","host":"localhost"}
+2025-10-31 10:48:20 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 10:48:39 [info]: Products listing request | {"page":1,"limit":10,"totalProducts":10,"returnedProducts":10}
+2025-10-31 10:48:39 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"48ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:48:47 [info]: Order created | {"orderId":"ba08a691-5b01-4d6f-9728-ddcb9f38ee0f","orderNumber":"ORD-000001","customerPhone":"+2348012345678","totalAmount":6600,"itemCount":1}
+2025-10-31 10:48:47 [http]: POST /orders | {"method":"POST","url":"/orders","status":201,"duration":"41ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:48:53 [info]: Customer orders request | {"customerPhone":"+2348012345678","orderCount":1}
+2025-10-31 10:48:53 [http]: GET /orders/customer/%2B2348012345678 | {"method":"GET","url":"/orders/customer/%2B2348012345678","status":200,"duration":"7ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:48:59 [info]: Order detail request | {"orderId":"ba08a691-5b01-4d6f-9728-ddcb9f38ee0f","found":true}
+2025-10-31 10:48:59 [http]: GET /orders/ba08a691-5b01-4d6f-9728-ddcb9f38ee0f | {"method":"GET","url":"/orders/ba08a691-5b01-4d6f-9728-ddcb9f38ee0f","status":200,"duration":"2ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:49:04 [info]: Order status updated | {"orderId":"ba08a691-5b01-4d6f-9728-ddcb9f38ee0f","newStatus":"payment_verified"}
+2025-10-31 10:49:04 [http]: PATCH /orders/ba08a691-5b01-4d6f-9728-ddcb9f38ee0f/status | {"method":"PATCH","url":"/orders/ba08a691-5b01-4d6f-9728-ddcb9f38ee0f/status","status":200,"duration":"17ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 10:49:16 [http]: GET / | {"method":"GET","url":"/","status":304,"duration":"2ms","userAgent":"Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36","ip":"::ffff:172.24.176.47"}
+2025-10-31 10:49:57 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 10:49:58 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"postgres","host":"localhost"}
+2025-10-31 11:09:59 [http]: GET / | {"method":"GET","url":"/","status":200,"duration":"7ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 11:09:59 [http]: GET /favicon.ico | {"method":"GET","url":"/favicon.ico","status":404,"duration":"3ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 11:10:36 [http]: GET / | {"method":"GET","url":"/","status":200,"duration":"2ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 12:04:05 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"postgres","host":"localhost"}
+2025-10-31 12:05:00 [info]: Order created | {"orderId":"ef519800-9673-42ec-bc12-157e5a1ec685","orderNumber":"ORD-000002","customerPhone":"+2348012349999","totalAmount":4000,"itemCount":1}
+2025-10-31 12:05:00 [http]: POST /orders | {"method":"POST","url":"/orders","status":201,"duration":"87ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 12:05:08 [info]: Payment created | {"paymentId":"d294fcaa-db22-4acb-9cbb-3194e1a390c1","orderId":"ef519800-9673-42ec-bc12-157e5a1ec685","referenceCode":"STMHET3HTH8NRR8S","amount":4000}
+2025-10-31 12:05:08 [http]: POST /payments | {"method":"POST","url":"/payments","status":201,"duration":"17ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 12:05:14 [info]: Payment verified | {"paymentId":"d294fcaa-db22-4acb-9cbb-3194e1a390c1","referenceCode":"STMHET3HTH8NRR8S","orderId":"ef519800-9673-42ec-bc12-157e5a1ec685"}
+2025-10-31 12:05:14 [http]: POST /payments/verify | {"method":"POST","url":"/payments/verify","status":200,"duration":"19ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 12:05:21 [http]: GET /payments/d294fcaa-db22-4acb-9cbb-3194e1a390c1 | {"method":"GET","url":"/payments/d294fcaa-db22-4acb-9cbb-3194e1a390c1","status":200,"duration":"3ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 12:06:39 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 12:06:40 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"postgres","host":"localhost"}
+2025-10-31 12:06:48 [error]: Error getting delivery
+error: invalid input syntax for type uuid: "staff"
+    at /mydock/streetmart2/node_modules/pg-pool/index.js:45:11
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at /mydock/streetmart2/src/api/deliveries.ts:315:28
+2025-10-31 12:06:48 [http]: GET /deliveries/staff | {"method":"GET","url":"/deliveries/staff","status":500,"duration":"55ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 12:06:56 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 12:07:23 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"postgres","host":"localhost"}
+2025-10-31 12:09:46 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"postgres","host":"localhost"}
+2025-10-31 12:09:58 [error]: Error getting delivery
+error: invalid input syntax for type uuid: "staff"
+    at /mydock/streetmart2/node_modules/pg-pool/index.js:45:11
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at /mydock/streetmart2/src/api/deliveries.ts:315:28
+2025-10-31 12:09:58 [http]: GET /deliveries/staff | {"method":"GET","url":"/deliveries/staff","status":500,"duration":"61ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 12:10:17 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 12:10:18 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"postgres","host":"localhost"}
+2025-10-31 12:10:24 [http]: GET /deliveries/staff | {"method":"GET","url":"/deliveries/staff","status":200,"duration":"39ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 12:10:44 [http]: GET /deliveries/zones | {"method":"GET","url":"/deliveries/zones","status":200,"duration":"5ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 12:11:20 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 12:11:20 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"postgres","host":"localhost"}
+2025-10-31 12:11:27 [http]: GET /notifications/templates | {"method":"GET","url":"/notifications/templates","status":200,"duration":"6ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 12:11:34 [http]: GET /notifications | {"method":"GET","url":"/notifications","status":200,"duration":"40ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 12:12:25 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 12:12:26 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"postgres","host":"localhost"}
+2025-10-31 12:12:34 [error]: Error generating admin dashboard
+error: column "phone_number" does not exist
+    at /mydock/streetmart2/node_modules/pg-pool/index.js:45:11
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at /mydock/streetmart2/src/api/admin.ts:90:34
+2025-10-31 12:12:34 [http]: GET /admin/dashboard | {"method":"GET","url":"/admin/dashboard","status":500,"duration":"79ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 12:12:54 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 12:12:55 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"postgres","host":"localhost"}
+2025-10-31 12:12:59 [http]: GET /admin/dashboard | {"method":"GET","url":"/admin/dashboard","status":200,"duration":"53ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 12:13:06 [http]: GET /admin/settings | {"method":"GET","url":"/admin/settings","status":200,"duration":"2ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 12:42:26 [http]: GET /favicon.ico | {"method":"GET","url":"/favicon.ico","status":404,"duration":"2ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 12:46:26 [http]: GET /admin/dashboard | {"method":"GET","url":"/admin/dashboard","status":200,"duration":"30ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 12:46:39 [http]: GET /admin/dashboard | {"method":"GET","url":"/admin/dashboard","status":200,"duration":"12ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 13:01:40 [http]: GET / | {"method":"GET","url":"/","status":200,"duration":"3ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 13:03:32 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 13:06:31 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"postgres","host":"localhost"}
+2025-10-31 13:06:39 [http]: GET /health | {"method":"GET","url":"/health","status":200,"duration":"34ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 13:06:39 [info]: Products listing request | {"totalProducts":5,"returnedProducts":5}
+2025-10-31 13:06:39 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"3ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 13:06:39 [http]: GET /products/categories | {"method":"GET","url":"/products/categories","status":200,"duration":"2ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 13:07:09 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 13:07:09 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"postgres","host":"localhost"}
+2025-10-31 13:07:10 [http]: GET / | {"method":"GET","url":"/","status":200,"duration":"6ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 13:07:18 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 13:07:18 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"postgres","host":"localhost"}
+2025-10-31 13:07:47 [http]: GET / | {"method":"GET","url":"/","status":200,"duration":"7ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 13:08:21 [http]: GET / | {"method":"GET","url":"/","status":200,"duration":"3ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 13:08:23 [http]: GET / | {"method":"GET","url":"/","status":200,"duration":"2ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 13:10:17 [info]: Products listing request | {"totalProducts":5,"returnedProducts":5}
+2025-10-31 13:10:17 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"3ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 13:10:20 [http]: GET / | {"method":"GET","url":"/","status":200,"duration":"2ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 13:11:07 [info]: SIGTERM received, shutting down gracefully
+2025-10-31 13:11:07 [info]: Street Mart WhatsApp MVP server started on port 3002 | {"environment":"development","port":3002,"database":"postgres","host":"localhost"}
+2025-10-31 13:11:11 [info]: Product search | {"query":"tomato","results":1}
+2025-10-31 13:11:11 [http]: GET /products/search?q=tomato | {"method":"GET","url":"/products/search?q=tomato","status":200,"duration":"7ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 13:11:37 [info]: Product search | {"query":"rice","results":1}
+2025-10-31 13:11:37 [http]: GET /products/search?q=rice | {"method":"GET","url":"/products/search?q=rice","status":200,"duration":"3ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 13:11:38 [info]: Order created successfully | {"order_id":"order_1761916298097","order_number":"ORD-846781","customer_phone":"+2348012345678","total_amount":250,"items_count":1}
+2025-10-31 13:11:38 [http]: POST /orders | {"method":"POST","url":"/orders","status":200,"duration":"2ms","userAgent":"curl/8.5.0","ip":"::1"}
+2025-10-31 13:20:16 [http]: GET /favicon.ico | {"method":"GET","url":"/favicon.ico","status":404,"duration":"3ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 13:20:24 [http]: GET / | {"method":"GET","url":"/","status":200,"duration":"3ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 13:20:40 [info]: Products listing request | {"totalProducts":5,"returnedProducts":5}
+2025-10-31 13:20:40 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"2ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 13:21:00 [http]: GET / | {"method":"GET","url":"/","status":200,"duration":"1ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 14:20:54 [http]: GET / | {"method":"GET","url":"/","status":200,"duration":"1ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::1"}
+2025-10-31 14:23:11 [info]: Products listing request | {"totalProducts":5,"returnedProducts":5}
+2025-10-31 14:23:11 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"4ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::1"}
+2025-10-31 14:23:32 [info]: Order created successfully | {"order_id":"order_1761920612230","order_number":"ORD-965845","customer_phone":"+2348012345678","total_amount":250,"items_count":1}
+2025-10-31 14:23:32 [http]: POST /orders | {"method":"POST","url":"/orders","status":200,"duration":"2ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::1"}
+2025-10-31 14:23:56 [info]: Products listing request | {"totalProducts":5,"returnedProducts":5}
+2025-10-31 14:23:56 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"2ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::1"}
+2025-10-31 14:48:26 [http]: GET / | {"method":"GET","url":"/","status":304,"duration":"1ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 14:53:24 [http]: GET / | {"method":"GET","url":"/","status":200,"duration":"1ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 14:54:46 [http]: GET / | {"method":"GET","url":"/","status":200,"duration":"1ms","userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1","ip":"::ffff:172.24.253.0"}
+2025-10-31 22:36:02 [info]: Products listing request | {"totalProducts":5,"returnedProducts":5}
+2025-10-31 22:36:02 [http]: GET /products | {"method":"GET","url":"/products","status":200,"duration":"5ms","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36","ip":"::1"}
+2025-10-31 22:36:02 [info]: SIGTERM received, shutting down gracefully

@@ -1,0 +1,19 @@
+2025-10-31 06:15:32 [error]: Health check failed: password authentication failed for user "postgres" | {"length":104,"name":"error","severity":"FATAL","code":"28P01","file":"auth.c","line":"334","routine":"auth_failed","stack":"error: password authentication failed for user \"postgres\"\n    at /mydock/streetmart2/node_modules/pg-pool/index.js:45:11\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at /mydock/streetmart2/src/index.ts:17:20"}
+2025-10-31 07:55:53 [error]: Health check failed: password authentication failed for user "postgres" | {"length":104,"name":"error","severity":"FATAL","code":"28P01","file":"auth.c","line":"334","routine":"auth_failed","stack":"error: password authentication failed for user \"postgres\"\n    at /mydock/streetmart2/node_modules/pg-pool/index.js:45:11\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at /mydock/streetmart2/src/index.ts:25:20"}
+2025-10-31 10:30:27 [error]: Health check failed: password authentication failed for user "postgres" | {"length":104,"name":"error","severity":"FATAL","code":"28P01","file":"auth.c","line":"334","routine":"auth_failed","stack":"error: password authentication failed for user \"postgres\"\n    at /mydock/streetmart2/node_modules/pg-pool/index.js:45:11\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at /mydock/streetmart2/src/index.ts:372:20"}
+2025-10-31 10:33:33 [error]: Health check failed: password authentication failed for user "postgres" | {"length":104,"name":"error","severity":"FATAL","code":"28P01","file":"auth.c","line":"334","routine":"auth_failed","stack":"error: password authentication failed for user \"postgres\"\n    at /mydock/streetmart2/node_modules/pg-pool/index.js:45:11\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at /mydock/streetmart2/src/index.ts:372:20"}
+2025-10-31 12:06:48 [error]: Error getting delivery
+error: invalid input syntax for type uuid: "staff"
+    at /mydock/streetmart2/node_modules/pg-pool/index.js:45:11
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at /mydock/streetmart2/src/api/deliveries.ts:315:28
+2025-10-31 12:09:58 [error]: Error getting delivery
+error: invalid input syntax for type uuid: "staff"
+    at /mydock/streetmart2/node_modules/pg-pool/index.js:45:11
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at /mydock/streetmart2/src/api/deliveries.ts:315:28
+2025-10-31 12:12:34 [error]: Error generating admin dashboard
+error: column "phone_number" does not exist
+    at /mydock/streetmart2/node_modules/pg-pool/index.js:45:11
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at /mydock/streetmart2/src/api/admin.ts:90:34
